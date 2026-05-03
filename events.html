@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events — mahuaaban</title>
+    <meta name="description" content="Upcoming events, workshops, and news from mahuaaban Foundation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --forest-deep: #1a3a2a; --forest: #2d5a3f; --forest-light: #3d7a55;
+            --terracotta: #c4663a; --terracotta-light: #d4845e; --terracotta-pale: #f0d5c4;
+            --sand: #f5efe6; --sand-light: #faf7f2; --cream: #fffdf9;
+            --bark: #3e2c1c; --bark-light: #5a4230; --stone: #6b6b6b; --leaf: #7ba05b;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); color: var(--bark); background: var(--cream); line-height: 1.7; overflow-x: hidden; }
+        [lang="hi"] .en { display: none; } [lang="en"] .hi { display: none; }
+
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(255,253,249,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(45,90,63,0.1); transition: all 0.3s; }
+        nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Comfortaa', sans-serif; font-size: 1.5rem; font-weight: 600; color: #5a5a5a; text-decoration: none; letter-spacing: 0.06em; display: flex; align-items: center; gap: 0.6rem; text-transform: lowercase; }
+        .logo img { height: 44px; width: auto; border-radius: 50%; }
+        .nav-links { display: flex; gap: 1.8rem; align-items: center; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--bark-light); font-size: 0.88rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--terracotta); transition: width 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--forest); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .lang-toggle { background: var(--sand); border: 1px solid rgba(45,90,63,0.2); padding: 0.35rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 500; color: var(--forest); transition: all 0.3s; font-family: var(--font-body); }
+        .lang-toggle:hover { background: var(--forest); color: white; }
+        .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+        .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--bark); margin: 5px 0; }
+
+        .page-hero { min-height: 42vh; display: flex; align-items: center; background: linear-gradient(135deg, #3e2c1c 0%, var(--terracotta) 60%, var(--terracotta-light) 100%); padding-top: 80px; position: relative; overflow: hidden; }
+        .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 80%, rgba(45,90,63,0.25) 0%, transparent 55%); }
+        .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; position: relative; z-index: 2; }
+        .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem,4vw,3.2rem); color: white; line-height: 1.2; margin-bottom: 1rem; }
+        .page-hero h1 span.accent { color: var(--terracotta-pale); }
+        .page-hero p { color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 540px; }
+
+        .section-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.75rem; }
+        .section-title { font-family: var(--font-display); font-size: clamp(1.6rem,3vw,2.4rem); color: var(--bark); line-height: 1.25; margin-bottom: 1rem; }
+
+        /* FEATURED EVENT */
+        .featured-event { background: linear-gradient(135deg, var(--forest-deep), var(--forest)); border-radius: 24px; padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 3rem; }
+        .featured-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 0.75rem; }
+        .featured-event h3 { font-family: var(--font-display); font-size: 1.8rem; color: white; line-height: 1.25; margin-bottom: 1rem; }
+        .featured-event p { color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem; }
+        .event-meta { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.8rem; }
+        .event-meta span { color: rgba(255,255,255,0.7); font-size: 0.88rem; display: flex; align-items: center; gap: 0.5rem; }
+        .btn-event { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; background: var(--terracotta); color: white; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.3s; }
+        .btn-event:hover { background: var(--terracotta-light); transform: translateY(-2px); }
+        .featured-visual { background: rgba(255,255,255,0.05); border-radius: 16px; min-height: 280px; display: flex; align-items: center; justify-content: center; font-size: 6rem; border: 1px solid rgba(255,255,255,0.08); }
+
+        /* EVENTS LIST */
+        .events-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+        .event-card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; }
+        .event-card:hover { transform: translateY(-5px); box-shadow: 0 14px 35px rgba(0,0,0,0.1); }
+        .event-header { padding: 2rem 2rem 1.2rem; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; gap: 1.5rem; align-items: flex-start; }
+        .event-date-block { background: var(--sand); border-radius: 12px; padding: 0.8rem 1rem; text-align: center; min-width: 60px; flex-shrink: 0; }
+        .event-day { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--terracotta); line-height: 1; }
+        .event-month { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bark-light); margin-top: 0.2rem; }
+        .event-info h3 { font-family: var(--font-display); font-size: 1.1rem; color: var(--bark); margin-bottom: 0.3rem; }
+        .event-info .event-type { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.4rem; }
+        .event-body { padding: 1.2rem 2rem 2rem; flex: 1; display: flex; flex-direction: column; }
+        .event-body p { color: var(--stone); font-size: 0.88rem; line-height: 1.75; flex: 1; margin-bottom: 1.2rem; }
+        .event-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .event-tag { background: var(--sand); color: var(--bark-light); font-size: 0.72rem; font-weight: 500; padding: 0.25rem 0.7rem; border-radius: 20px; }
+        .event-location { color: var(--stone); font-size: 0.83rem; display: flex; align-items: center; gap: 0.4rem; }
+
+        /* PAST EVENTS */
+        .past-section { background: var(--sand-light); }
+        .past-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+        .past-card { background: white; border-radius: 14px; padding: 1.5rem; border-left: 4px solid var(--leaf); }
+        .past-card h4 { font-family: var(--font-display); font-size: 1rem; color: var(--bark); margin-bottom: 0.3rem; }
+        .past-card .past-date { font-size: 0.78rem; color: var(--terracotta); font-weight: 600; margin-bottom: 0.6rem; }
+        .past-card p { color: var(--stone); font-size: 0.85rem; line-height: 1.7; }
+
+        footer { background: var(--forest-deep); color: rgba(255,255,255,0.7); padding: 3rem 2rem 1.5rem; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .footer-brand .logo { color: white; font-size: 1.4rem; display: inline-block; margin-bottom: 0.75rem; }
+        .footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 320px; }
+        .footer-col h4 { color: white; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+        .footer-col a { display: block; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; padding: 0.25rem 0; transition: color 0.3s; }
+        .footer-col a:hover { color: var(--terracotta-light); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; font-size: 0.8rem; }
+
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) { .featured-event { grid-template-columns: 1fr; } .events-grid { grid-template-columns: 1fr; } .past-grid { grid-template-columns: 1fr 1fr; } .footer-top { grid-template-columns: 1fr; gap: 2rem; } }
+        @media (max-width: 640px) {
+            .nav-links { display: none; } .menu-toggle { display: block; }
+            nav.menu-open .nav-links { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 1.5rem 2rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+            .past-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<nav id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="logo"><img src="1774167766604.jpg" alt="mahuaaban logo">mahuaaban</a>
+        <ul class="nav-links">
+            <li><a href="index.html#mission"><span class="en">Our Mission</span><span class="hi">हमारा उद्देश्य</span></a></li>
+            <li><a href="about.html"><span class="en">About</span><span class="hi">हमारे बारे में</span></a></li>
+            <li><a href="shop.html"><span class="en">Shop</span><span class="hi">दुकान</span></a></li>
+            <li><a href="gallery.html"><span class="en">Gallery</span><span class="hi">गैलरी</span></a></li>
+            <li><a href="events.html" class="active"><span class="en">Events</span><span class="hi">कार्यक्रम</span></a></li>
+            <li><a href="jhabua-sanvad/index.html">झाबुआ संवाद</a></li>
+            <li><a href="index.html#contact"><span class="en">Contact</span><span class="hi">संपर्क</span></a></li>
+            <li><button class="lang-toggle" onclick="toggleLang()"><span class="en">हिन्दी</span><span class="hi">English</span></button></li>
+        </ul>
+        <button class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <h1><span class="en">Events &amp; <span class="accent">News</span></span><span class="hi">कार्यक्रम &amp; <span class="accent">समाचार</span></span></h1>
+        <p class="en">Workshops, community gatherings, film screenings, and everything happening at mahuaaban.</p>
+        <p class="hi">कार्यशालाएँ, सामुदायिक सभाएँ, फ़िल्म प्रदर्शनियाँ, और महुआबन में होने वाली हर गतिविधि।</p>
+    </div>
+</section>
+
+<section>
+    <div class="section-inner">
+        <div class="fade-up">
+            <p class="section-label"><span class="en">Featured</span><span class="hi">विशेष</span></p>
+            <h2 class="section-title"><span class="en">Upcoming Events</span><span class="hi">आगामी कार्यक्रम</span></h2>
+        </div>
+
+        <!-- Featured -->
+        <div class="featured-event fade-up">
+            <div>
+                <p class="featured-tag">🌟 Featured Event</p>
+                <h3><span class="en">झाबुआ संवाद — जनजातीय संवाद कार्यक्रम</span><span class="hi">झाबुआ संवाद — जनजातीय संवाद कार्यक्रम</span></h3>
+                <p class="en">A landmark gathering of tribal communities, entrepreneurs, educators, and cultural workers in Jhabua. Organised by Bharat Ghumkkad Samaj Darshan Foundation with mahuaaban.</p>
+                <p class="hi">भारत घुमक्कड़ समाज दर्शन फाउंडेशन और महुआबन द्वारा आयोजित। जनजातीय जीवन, संस्कृति, पर्यटन, फूड प्रोसेसिंग और उद्यमिता पर केंद्रित।</p>
+                <div class="event-meta">
+                    <span>📍 <span class="en">ए. पी. जे. अब्दुल कलाम इंजीनियरिंग कॉलेज, झाबुआ</span><span class="hi">APJ Abdul Kalam Engineering College, Jhabua</span></span>
+                    <span>🤝 <span class="en">Supported by: APJ Abdul Kalam Engineering College &amp; mahuaaban, Indore</span><span class="hi">सहयोग: महुवा बन, इंदौर</span></span>
+                    <span>📞 <a href="tel:7049276815" style="color:inherit;">70492 76815</a> / <a href="tel:9399649318" style="color:inherit;">93996 49318</a></span>
+                    <span>✉️ <a href="mailto:bharatghumkkad@gmail.com" style="color:inherit;">bharatghumkkad@gmail.com</a></span>
+                </div>
+                <a href="jhabua-sanvad/index.html" class="btn-event"><span class="en">Learn More</span><span class="hi">अधिक जानें</span> →</a>
+            </div>
+            <div class="featured-visual">🌿</div>
+        </div>
+
+        <!-- Other events -->
+        <div class="events-grid fade-up">
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date-block">
+                        <div class="event-day">15</div>
+                        <div class="event-month">May</div>
+                    </div>
+                    <div class="event-info">
+                        <p class="event-type"><span class="en">Workshop</span><span class="hi">कार्यशाला</span></p>
+                        <h3><span class="en">Clay Pottery Workshop</span><span class="hi">मिट्टी के बर्तन कार्यशाला</span></h3>
+                        <p class="event-location">📍 <span class="en">Jhabua Village, Madhya Pradesh</span><span class="hi">झाबुआ गाँव, मध्य प्रदेश</span></p>
+                    </div>
+                </div>
+                <div class="event-body">
+                    <p class="en">Hands-on pottery session with master Adivasi potters. Learn traditional clay techniques and take home your creation.</p>
+                    <p class="hi">मास्टर आदिवासी कुम्हारों के साथ मिट्टी के बर्तन बनाने का हाथों-हाथ अनुभव।</p>
+                    <div class="event-tags">
+                        <span class="event-tag">Craft</span><span class="event-tag">In-person</span><span class="event-tag">Family-friendly</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date-block">
+                        <div class="event-day">22</div>
+                        <div class="event-month">May</div>
+                    </div>
+                    <div class="event-info">
+                        <p class="event-type"><span class="en">Film Screening</span><span class="hi">फ़िल्म प्रदर्शनी</span></p>
+                        <h3><span class="en">Adivasi Cinema Night</span><span class="hi">आदिवासी सिनेमा रात</span></h3>
+                        <p class="event-location">📍 <span class="en">Indore, Madhya Pradesh</span><span class="hi">इंदौर, मध्य प्रदेश</span></p>
+                    </div>
+                </div>
+                <div class="event-body">
+                    <p class="en">A curated screening of mahuaaban short films documenting authentic Adivasi life, followed by a Q&amp;A with the filmmakers.</p>
+                    <p class="hi">महुआबन की लघु फ़िल्मों की विशेष प्रदर्शनी, इसके बाद फ़िल्म निर्माताओं के साथ संवाद।</p>
+                    <div class="event-tags">
+                        <span class="event-tag">Cinema</span><span class="event-tag">Free Entry</span><span class="event-tag">Discussion</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date-block">
+                        <div class="event-day">01</div>
+                        <div class="event-month">Jun</div>
+                    </div>
+                    <div class="event-info">
+                        <p class="event-type"><span class="en">Education</span><span class="hi">शिक्षा</span></p>
+                        <h3><span class="en">AI Learning Day for Village Youth</span><span class="hi">ग्राम युवाओं के लिए AI दिवस</span></h3>
+                        <p class="event-location">📍 <span class="en">5 Villages, Jhabua District</span><span class="hi">5 गाँव, झाबुआ जिला</span></p>
+                    </div>
+                </div>
+                <div class="event-body">
+                    <p class="en">Monthly AI-powered learning sessions in partner villages, mentored by educated youth from the community.</p>
+                    <p class="hi">भागीदार गाँवों में मासिक AI-संचालित शिक्षण सत्र, समुदाय के शिक्षित युवाओं द्वारा संचालित।</p>
+                    <div class="event-tags">
+                        <span class="event-tag">Education</span><span class="event-tag">Monthly</span><span class="event-tag">Youth</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date-block">
+                        <div class="event-day">14</div>
+                        <div class="event-month">Jun</div>
+                    </div>
+                    <div class="event-info">
+                        <p class="event-type"><span class="en">Community</span><span class="hi">समुदाय</span></p>
+                        <h3><span class="en">Artisan Fair — Indore</span><span class="hi">कारीगर मेला — इंदौर</span></h3>
+                        <p class="event-location">📍 <span class="en">Indore, Madhya Pradesh</span><span class="hi">इंदौर, मध्य प्रदेश</span></p>
+                    </div>
+                </div>
+                <div class="event-body">
+                    <p class="en">Meet the artisans, buy directly from makers, watch live craft demonstrations. A celebration of Adivasi craft heritage.</p>
+                    <p class="hi">कारीगरों से मिलें, सीधे निर्माताओं से खरीदें, लाइव शिल्प प्रदर्शन देखें।</p>
+                    <div class="event-tags">
+                        <span class="event-tag">Market</span><span class="event-tag">Open to all</span><span class="event-tag">Free</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PAST EVENTS -->
+<section class="past-section">
+    <div class="section-inner">
+        <div class="fade-up">
+            <p class="section-label"><span class="en">Looking Back</span><span class="hi">पीछे मुड़कर देखें</span></p>
+            <h2 class="section-title"><span class="en">Past Events</span><span class="hi">पिछले कार्यक्रम</span></h2>
+        </div>
+        <div class="past-grid fade-up">
+            <div class="past-card">
+                <p class="past-date">March 2025</p>
+                <h4><span class="en">झाबुआ संवाद — First Edition</span><span class="hi">झाबुआ संवाद — प्रथम संस्करण</span></h4>
+                <p class="en">Our inaugural community gathering — 200+ participants, artisans, educators, and visitors from across Madhya Pradesh.</p>
+                <p class="hi">हमारी उद्घाटन सामुदायिक सभा — 200+ प्रतिभागी, मध्य प्रदेश भर से।</p>
+            </div>
+            <div class="past-card">
+                <p class="past-date">January 2025</p>
+                <h4><span class="en">Bhagoria Haat Heritage Tour</span><span class="hi">भगोरिया हाट विरासत यात्रा</span></h4>
+                <p class="en">Guided cultural immersion for 40 urban visitors during Bhagoria Haat — folk music, dance, and traditional markets.</p>
+                <p class="hi">40 शहरी आगंतुकों के लिए भगोरिया हाट के दौरान सांस्कृतिक विसर्जन यात्रा।</p>
+            </div>
+            <div class="past-card">
+                <p class="past-date">November 2024</p>
+                <h4><span class="en">Diwali Craft Market, Indore</span><span class="hi">दीवाली शिल्प बाज़ार, इंदौर</span></h4>
+                <p class="en">First urban market showcasing Adivasi crafts — 15 artisans, 300+ visitors, and direct sales that transformed livelihoods.</p>
+                <p class="hi">पहला शहरी बाज़ार — 15 कारीगर, 300+ आगंतुक, और सीधी बिक्री।</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="1774167766604.jpg" alt="mahuaaban logo">mahuaaban</a>
+                <p class="en">Bridging Adivasi heritage and urban life through sustainable craft, education, and cinema.</p>
+                <p class="hi">टिकाऊ शिल्प, शिक्षा और सिनेमा के माध्यम से आदिवासी विरासत और शहरी जीवन को जोड़ना।</p>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en">Explore</span><span class="hi">एक्सप्लोर</span></h4>
+                <a href="index.html#mission"><span class="en">Our Mission</span><span class="hi">हमारा उद्देश्य</span></a>
+                <a href="about.html"><span class="en">About Us</span><span class="hi">हमारे बारे में</span></a>
+                <a href="shop.html"><span class="en">Shop</span><span class="hi">दुकान</span></a>
+                <a href="gallery.html"><span class="en">Gallery</span><span class="hi">गैलरी</span></a>
+                <a href="jhabua-anchal.html">झाबुआ अंचल</a>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en">Connect</span><span class="hi">संपर्क</span></h4>
+                <a href="index.html#contact"><span class="en">Contact Us</span><span class="hi">संपर्क करें</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 mahuaaban.</span>
+            <span class="en">Made with ❤️ for the Earth</span><span class="hi">पृथ्वी के लिए ❤️ से बनाया</span>
+        </div>
+    </div>
+</footer>
+<script>
+    function toggleLang() { const h = document.documentElement; h.lang = h.lang === 'en' ? 'hi' : 'en'; }
+    function toggleMenu() { document.getElementById('navbar').classList.toggle('menu-open'); }
+    window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20); });
+    const obs = new IntersectionObserver((e) => { e.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

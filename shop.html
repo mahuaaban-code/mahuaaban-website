@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop — mahuaaban</title>
+    <meta name="description" content="Shop handcrafted Adivasi products — clay bottles, bead jewelry, and eco-friendly goods from mahuaaban.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --forest-deep: #1a3a2a; --forest: #2d5a3f; --forest-light: #3d7a55;
+            --terracotta: #c4663a; --terracotta-light: #d4845e; --terracotta-pale: #f0d5c4;
+            --clay: #b8860b; --sand: #f5efe6; --sand-light: #faf7f2; --cream: #fffdf9;
+            --bark: #3e2c1c; --bark-light: #5a4230; --stone: #6b6b6b; --leaf: #7ba05b;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); color: var(--bark); background: var(--cream); line-height: 1.7; overflow-x: hidden; }
+        [lang="hi"] .en { display: none; } [lang="en"] .hi { display: none; }
+
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(255,253,249,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(45,90,63,0.1); transition: all 0.3s; }
+        nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Comfortaa', sans-serif; font-size: 1.5rem; font-weight: 600; color: #5a5a5a; text-decoration: none; letter-spacing: 0.06em; display: flex; align-items: center; gap: 0.6rem; text-transform: lowercase; }
+        .logo img { height: 44px; width: auto; border-radius: 50%; }
+        .nav-links { display: flex; gap: 1.8rem; align-items: center; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--bark-light); font-size: 0.88rem; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--terracotta); transition: width 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--forest); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .lang-toggle { background: var(--sand); border: 1px solid rgba(45,90,63,0.2); padding: 0.35rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 500; color: var(--forest); transition: all 0.3s; font-family: var(--font-body); }
+        .lang-toggle:hover { background: var(--forest); color: white; }
+        .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+        .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--bark); margin: 5px 0; }
+
+        .page-hero { min-height: 42vh; display: flex; align-items: center; background: linear-gradient(135deg, var(--bark) 0%, var(--bark-light) 50%, var(--terracotta) 100%); padding-top: 80px; position: relative; overflow: hidden; }
+        .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 70%, rgba(45,90,63,0.2) 0%, transparent 55%); }
+        .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; position: relative; z-index: 2; }
+        .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem,4vw,3.2rem); color: white; line-height: 1.2; margin-bottom: 1rem; }
+        .page-hero h1 span.accent { color: var(--terracotta-pale); }
+        .page-hero p { color: rgba(255,255,255,0.82); font-size: 1.05rem; max-width: 540px; }
+
+        .section-inner { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.75rem; }
+        .section-title { font-family: var(--font-display); font-size: clamp(1.6rem,3vw,2.4rem); color: var(--bark); line-height: 1.25; margin-bottom: 1rem; }
+
+        /* FILTER */
+        .filter-bar { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .filter-btn { background: var(--sand); border: 1.5px solid transparent; padding: 0.5rem 1.2rem; border-radius: 25px; cursor: pointer; font-size: 0.85rem; font-weight: 500; color: var(--bark-light); transition: all 0.3s; font-family: var(--font-body); }
+        .filter-btn:hover, .filter-btn.active { background: var(--forest); color: white; border-color: var(--forest); }
+
+        /* PRODUCT GRID */
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .product-card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+        .product-img { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 5rem; position: relative; }
+        .product-img.clay { background: linear-gradient(135deg, #f0d5c4, #e8c4a8); }
+        .product-img.jewelry { background: linear-gradient(135deg, #e8f0e8, #c8d8c8); }
+        .product-img.textile { background: linear-gradient(135deg, #f0e8d5, #e0d0b8); }
+        .product-img.food { background: linear-gradient(135deg, #f0f0d0, #e0e0b8); }
+        .product-badge { position: absolute; top: 12px; right: 12px; background: var(--terracotta); color: white; font-size: 0.7rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+        .product-badge.new { background: var(--forest); }
+        .product-body { padding: 1.5rem; }
+        .product-tag { font-size: 0.72rem; font-weight: 600; color: var(--terracotta); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .product-body h3 { font-family: var(--font-display); font-size: 1.05rem; color: var(--bark); margin-bottom: 0.4rem; }
+        .product-body p { color: var(--stone); font-size: 0.87rem; line-height: 1.7; margin-bottom: 1rem; }
+        .product-footer { display: flex; align-items: center; justify-content: space-between; }
+        .product-price { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--bark); }
+        .btn-cart { background: var(--forest); color: white; border: none; padding: 0.55rem 1.2rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: var(--font-body); }
+        .btn-cart:hover { background: var(--forest-light); transform: translateY(-1px); }
+
+        /* WHY SHOP */
+        .why-shop { background: var(--sand-light); }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.5rem; }
+        .why-card { text-align: center; padding: 2rem 1.5rem; }
+        .why-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .why-card h3 { font-family: var(--font-display); font-size: 1.05rem; color: var(--bark); margin-bottom: 0.5rem; }
+        .why-card p { color: var(--stone); font-size: 0.88rem; line-height: 1.7; }
+
+        footer { background: var(--forest-deep); color: rgba(255,255,255,0.7); padding: 3rem 2rem 1.5rem; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .footer-brand .logo { color: white; font-size: 1.4rem; display: inline-block; margin-bottom: 0.75rem; }
+        .footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 320px; }
+        .footer-col h4 { color: white; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+        .footer-col a { display: block; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; padding: 0.25rem 0; transition: color 0.3s; }
+        .footer-col a:hover { color: var(--terracotta-light); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; font-size: 0.8rem; }
+
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) { .product-grid { grid-template-columns: 1fr 1fr; } .why-grid { grid-template-columns: 1fr; } .footer-top { grid-template-columns: 1fr; gap: 2rem; } }
+        @media (max-width: 640px) {
+            .nav-links { display: none; } .menu-toggle { display: block; }
+            nav.menu-open .nav-links { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 1.5rem 2rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+            .product-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<nav id="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="logo"><img src="1774167766604.jpg" alt="mahuaaban logo">mahuaaban</a>
+        <ul class="nav-links">
+            <li><a href="index.html#mission"><span class="en">Our Mission</span><span class="hi">हमारा उद्देश्य</span></a></li>
+            <li><a href="about.html"><span class="en">About</span><span class="hi">हमारे बारे में</span></a></li>
+            <li><a href="shop.html" class="active"><span class="en">Shop</span><span class="hi">दुकान</span></a></li>
+            <li><a href="gallery.html"><span class="en">Gallery</span><span class="hi">गैलरी</span></a></li>
+            <li><a href="events.html"><span class="en">Events</span><span class="hi">कार्यक्रम</span></a></li>
+            <li><a href="jhabua-sanvad/index.html">झाबुआ संवाद</a></li>
+            <li><a href="index.html#contact"><span class="en">Contact</span><span class="hi">संपर्क</span></a></li>
+            <li><button class="lang-toggle" onclick="toggleLang()"><span class="en">हिन्दी</span><span class="hi">English</span></button></li>
+        </ul>
+        <button class="menu-toggle" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <h1><span class="en">Handcrafted with <span class="accent">Roots</span></span><span class="hi">जड़ों से बना <span class="accent">हर उत्पाद</span></span></h1>
+        <p class="en">Every purchase directly supports Adivasi artisans and their families in Jhabua, Madhya Pradesh.</p>
+        <p class="hi">हर खरीदारी सीधे झाबुआ के आदिवासी कारीगरों और उनके परिवारों का समर्थन करती है।</p>
+    </div>
+</section>
+
+<section>
+    <div class="section-inner">
+        <div class="fade-up">
+            <p class="section-label"><span class="en">Our Products</span><span class="hi">हमारे उत्पाद</span></p>
+            <h2 class="section-title"><span class="en">Shop by Category</span><span class="hi">श्रेणी के अनुसार खरीदें</span></h2>
+        </div>
+        <div class="filter-bar fade-up">
+            <button class="filter-btn active"><span class="en">All</span><span class="hi">सभी</span></button>
+            <button class="filter-btn"><span class="en">Clay &amp; Pottery</span><span class="hi">मिट्टी के बर्तन</span></button>
+            <button class="filter-btn"><span class="en">Jewelry</span><span class="hi">आभूषण</span></button>
+            <button class="filter-btn"><span class="en">Textiles</span><span class="hi">वस्त्र</span></button>
+            <button class="filter-btn"><span class="en">Forest Foods</span><span class="hi">वन उत्पाद</span></button>
+        </div>
+        <div class="product-grid">
+            <div class="product-card fade-up">
+                <div class="product-img clay">🏺<span class="product-badge">Bestseller</span></div>
+                <div class="product-body">
+                    <p class="product-tag"><span class="en">Clay &amp; Pottery</span><span class="hi">मिट्टी के बर्तन</span></p>
+                    <h3><span class="en">Clay Water Bottle</span><span class="hi">मिट्टी की बोतल</span></h3>
+                    <p class="en">Handthrown by local potters. Keeps water naturally cool — a plastic-free alternative rooted in tradition.</p>
+                    <p class="hi">स्थानीय कुम्हारों द्वारा हाथ से बनाई गई। पानी को प्राकृतिक रूप से ठंडा रखती है।</p>
+                    <div class="product-footer">
+                        <span class="product-price">₹ 350</span>
+                        <button class="btn-cart"><span class="en">Enquire</span><span class="hi">जानकारी लें</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <div class="product-img jewelry">📿<span class="product-badge new">New</span></div>
+                <div class="product-body">
+                    <p class="product-tag"><span class="en">Jewelry</span><span class="hi">आभूषण</span></p>
+                    <h3><span class="en">Tribal Bead Necklace</span><span class="hi">जनजातीय मनका हार</span></h3>
+                    <p class="en">Hand-strung beadwork in traditional Adivasi patterns. Each piece is one of a kind.</p>
+                    <p class="hi">पारंपरिक आदिवासी डिज़ाइन में हाथ से बने मनके। हर टुकड़ा अनूठा है।</p>
+                    <div class="product-footer">
+                        <span class="product-price">₹ 550</span>
+                        <button class="btn-cart"><span class="en">Enquire</span><span class="hi">जानकारी लें</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <div class="product-img clay">🫙</div>
+                <div class="product-body">
+                    <p class="product-tag"><span class="en">Clay &amp; Pottery</span><span class="hi">मिट्टी के बर्तन</span></p>
+                    <h3><span class="en">Clay Storage Pot</span><span class="hi">मिट्टी का भंडारण घड़ा</span></h3>
+                    <p class="en">Traditional clay storage for grains and pulses. Natural, chemical-free, and beautifully crafted.</p>
+                    <p class="hi">अनाज और दालों के लिए पारंपरिक मिट्टी का भंडारण। प्राकृतिक और रसायन-मुक्त।</p>
+                    <div class="product-footer">
+                        <span class="product-price">₹ 480</span>
+                        <button class="btn-cart"><span class="en">Enquire</span><span class="hi">जानकारी लें</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <div class="product-img jewelry">💍</div>
+                <div class="product-body">
+                    <p class="product-tag"><span class="en">Jewelry</span><span class="hi">आभूषण</span></p>
+                    <h3><span class="en">Bead Bracelet Set</span><span class="hi">मनके कंगन सेट</span></h3>
+                    <p class="en">Vibrant beaded bracelets in traditional tribal motifs. Set of 3. Perfect as gifts.</p>
+                    <p class="hi">पारंपरिक आदिवासी रंगों में जीवंत मनके कंगन। 3 का सेट। उपहार के लिए आदर्श।</p>
+                    <div class="product-footer">
+                        <span class="product-price">₹ 320</span>
+                        <button class="btn-cart"><span class="en">Enquire</span><span class="hi">जानकारी लें</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <div class="product-img food">🍯</div>
+                <div class="product-body">
+                    <p class="product-tag"><span class="en">Forest Foods</span><span class="hi">वन उत्पाद</span></p>
+                    <h3><span class="en">Wild Forest Honey</span><span class="hi">जंगली शहद</span></h3>
+                    <p class="en">Raw, unprocessed honey collected from forest beehives. Pure taste of the wild.</p>
+                    <p class="hi">जंगल के मधुमक्खी के छत्ते से इकट्ठा किया गया कच्चा, अनप्रोसेस्ड शहद।</p>
+                    <div class="product-footer">
+                        <span class="product-price">₹ 420</span>
+                        <button class="btn-cart"><span class="en">Enquire</span><span class="hi">जानकारी लें</span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <div class="product-img food">🌾<span class="product-badge new">New</span></div>
+                <div class="product-body">
+                    <p class="product-tag"><span class="en">Forest Foods</span><span class="hi">वन उत्पाद</span></p>
+                    <h3><span class="en">Mahua Laddoo</span><span class="hi">महुआ के लड्डू</span></h3>
+                    <p class="en">Traditional mahua flower laddoos — nutritious, chemical-free, made by village women.</p>
+                    <p class="hi">पारंपरिक महुआ के फूलों के लड्डू — पौष्टिक, रसायन-मुक्त, गाँव की महिलाओं द्वारा बनाए गए।</p>
+                    <div class="product-footer">
+                        <span class="product-price">₹ 280</span>
+                        <button class="btn-cart"><span class="en">Enquire</span><span class="hi">जानकारी लें</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="why-shop">
+    <div class="section-inner">
+        <div class="fade-up" style="text-align:center;">
+            <p class="section-label"><span class="en">Why Shop With Us</span><span class="hi">हमसे क्यों खरीदें</span></p>
+            <h2 class="section-title" style="text-align:center;"><span class="en">Every Purchase Makes a Difference</span><span class="hi">हर खरीद से फर्क पड़ता है</span></h2>
+        </div>
+        <div class="why-grid fade-up">
+            <div class="why-card">
+                <div class="why-icon">🤝</div>
+                <h3><span class="en">Direct to Artisan</span><span class="hi">सीधे कारीगर को</span></h3>
+                <p class="en">100% of proceeds go directly to the artisan families. No middlemen, no exploitation.</p>
+                <p class="hi">सभी राशि सीधे कारीगर परिवारों को जाती है। कोई बिचौलिया नहीं।</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🌿</div>
+                <h3><span class="en">Eco-Friendly</span><span class="hi">पर्यावरण-अनुकूल</span></h3>
+                <p class="en">All products are made from natural materials — clay, beads, forest produce. Zero plastic.</p>
+                <p class="hi">सभी उत्पाद प्राकृतिक सामग्री से बने हैं। शून्य प्लास्टिक।</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🏺</div>
+                <h3><span class="en">Authentic Heritage</span><span class="hi">प्रामाणिक विरासत</span></h3>
+                <p class="en">Each product carries centuries of Adivasi craft tradition — unique, handmade, and meaningful.</p>
+                <p class="hi">हर उत्पाद में आदिवासी शिल्प परंपरा की सदियाँ समाई हैं।</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="1774167766604.jpg" alt="mahuaaban logo">mahuaaban</a>
+                <p class="en">Bridging Adivasi heritage and urban life through sustainable craft, education, and cinema.</p>
+                <p class="hi">टिकाऊ शिल्प, शिक्षा और सिनेमा के माध्यम से आदिवासी विरासत और शहरी जीवन को जोड़ना।</p>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en">Explore</span><span class="hi">एक्सप्लोर</span></h4>
+                <a href="index.html#mission"><span class="en">Our Mission</span><span class="hi">हमारा उद्देश्य</span></a>
+                <a href="about.html"><span class="en">About Us</span><span class="hi">हमारे बारे में</span></a>
+                <a href="shop.html"><span class="en">Shop</span><span class="hi">दुकान</span></a>
+                <a href="gallery.html"><span class="en">Gallery</span><span class="hi">गैलरी</span></a>
+                <a href="events.html"><span class="en">Events</span><span class="hi">कार्यक्रम</span></a>
+                <a href="jhabua-anchal.html">झाबुआ अंचल</a>
+            </div>
+            <div class="footer-col">
+                <h4><span class="en">Connect</span><span class="hi">संपर्क</span></h4>
+                <a href="index.html#contact"><span class="en">Contact Us</span><span class="hi">संपर्क करें</span></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 mahuaaban. <span class="en">All rights reserved.</span><span class="hi">सर्वाधिकार सुरक्षित।</span></span>
+            <span class="en">Made with ❤️ for the Earth</span><span class="hi">पृथ्वी के लिए ❤️ से बनाया</span>
+        </div>
+    </div>
+</footer>
+<script>
+    function toggleLang() { const h = document.documentElement; h.lang = h.lang === 'en' ? 'hi' : 'en'; }
+    function toggleMenu() { document.getElementById('navbar').classList.toggle('menu-open'); }
+    window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20); });
+    document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }); });
+    document.querySelectorAll('.btn-cart').forEach(btn => { btn.addEventListener('click', () => { window.location.href = 'index.html#contact'; }); });
+    const obs = new IntersectionObserver((e) => { e.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
