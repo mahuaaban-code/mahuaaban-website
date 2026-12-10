@@ -101,6 +101,16 @@
             .product-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
         }
     </style>
+    <!-- Logo: favicon, home-screen icon, link-preview image, larger logo -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:site_name" content="mahuaaban">
+    <meta property="og:image" content="https://www.mahuaaban.com/og-image.jpg">
+    <style>
+        .logo img { height: 60px !important; background: #fff; }
+        .footer-brand .logo { display: inline-flex !important; align-items: center; gap: 0.75rem; }
+        .footer-brand .logo img { height: 88px !important; }
+    </style>
 </head>
 <body>
 <nav id="navbar">
@@ -112,7 +122,6 @@
             <li><a href="shop.html" class="active"><span class="en">Shop</span><span class="hi">दुकान</span></a></li>
             <li><a href="gallery.html"><span class="en">Gallery</span><span class="hi">गैलरी</span></a></li>
             <li><a href="events.html"><span class="en">Events</span><span class="hi">कार्यक्रम</span></a></li>
-            <li><a href="jhabua-sanvad/index.html">झाबुआ संवाद</a></li>
             <li><a href="index.html#contact"><span class="en">Contact</span><span class="hi">संपर्क</span></a></li>
             <li><button class="lang-toggle" onclick="toggleLang()"><span class="en">हिन्दी</span><span class="hi">English</span></button></li>
         </ul>
@@ -268,7 +277,6 @@
                 <a href="shop.html"><span class="en">Shop</span><span class="hi">दुकान</span></a>
                 <a href="gallery.html"><span class="en">Gallery</span><span class="hi">गैलरी</span></a>
                 <a href="events.html"><span class="en">Events</span><span class="hi">कार्यक्रम</span></a>
-                <a href="jhabua-anchal.html">झाबुआ अंचल</a>
             </div>
             <div class="footer-col">
                 <h4><span class="en">Connect</span><span class="hi">संपर्क</span></h4>
